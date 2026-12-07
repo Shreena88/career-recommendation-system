@@ -20,12 +20,11 @@ const COURSE_OPTIONS = [
 
 const SPECIALIZATION_OPTIONS = [
   'Computer Science', 'Information Technology', 'Data Science',
-  'Artificial Intelligence', 'Machine Learning', 'Electronics',
-  'Electrical Engineering', 'Mechanical Engineering', 'Civil Engineering',
+  'Artificial Intelligence', 'Machine Learning', 'Software Engineering',
   'Business Administration', 'Finance', 'Marketing', 'Design',
-  'Statistics', 'Mathematics', 'Physics', 'Biology', 'Biotechnology',
-  'Chemistry', 'Psychology', 'Economics', 'Communications', 'Journalism',
-  'Law', 'Medicine', 'Other',
+  'Statistics', 'Mathematics', 'Psychology', 'Economics',
+  'Communications', 'Journalism', 'Biotechnology', 'Biology',
+  'Chemistry', 'Physics', 'Medicine', 'Other',
 ];
 
 const INTEREST_OPTIONS = [
@@ -169,8 +168,8 @@ export default function Dashboard() {
     if (step === 1) return education !== '';
     if (step === 2) return course !== '';
     if (step === 3) return specialization !== '';
-    if (step === 4) return skills.length > 0;
-    return true; // step 5 interests are optional
+    if (step === 4) return true; // skills are optional — can skip
+    return true; // interests optional too
   };
 
   const handleNext = () => { if (canProceed()) setStep(s => s + 1); };
@@ -180,7 +179,7 @@ export default function Dashboard() {
     setError('');
     try {
       setLoading(true); setResults(null); setExpanded({});
-      const { data } = await axios.post('http://127.0.0.1:8000/recommend', {
+      const { data } = await axios.post('http://localhost:8000/recommend', {
         education,
         course,
         specialization,
@@ -294,8 +293,8 @@ export default function Dashboard() {
                 <div style={s.stepHeading}>
                   <Wrench size={22} color="#6366f1" />
                   <div>
-                    <h2 style={s.stepTitle}>Your Skillset</h2>
-                    <p style={s.stepDesc}>Add all the technical and soft skills you have. The more you add, the better your recommendations.</p>
+                    <h2 style={s.stepTitle}>Your Skillset <span style={s.optionalLabel}>(Optional)</span></h2>
+                    <p style={s.stepDesc}>Add technical and soft skills you have. You can skip this step if you don't have specific skills yet — recommendations will be based on your education and specialization.</p>
                   </div>
                 </div>
                 <SkillInput skills={skills} onChange={setSkills} />
@@ -356,8 +355,8 @@ export default function Dashboard() {
             ) : (
               <button
                 onClick={handleSubmit}
-                disabled={loading || skills.length === 0}
-                style={{ ...s.submitBtn, ...(loading || skills.length === 0 ? s.nextBtnDisabled : {}) }}
+                disabled={loading}
+                style={{ ...s.submitBtn, ...(loading ? s.nextBtnDisabled : {}) }}
               >
                 {loading
                   ? <><Loader2 size={16} className="spinner" />Analyzing…</>
@@ -536,6 +535,9 @@ const s = {
     fontSize: '0.68rem', fontWeight: 600, color: '#4b5563',
     background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)',
     padding: '0.1rem 0.5rem', borderRadius: 99,
+  },
+  optionalLabel: {
+    fontSize: '0.75rem', fontWeight: 500, color: '#4b5563', marginLeft: '0.4rem',
   },
 
   // Interest grid

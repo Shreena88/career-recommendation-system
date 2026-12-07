@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { X, ChevronDown, ChevronUp } from 'lucide-react';
 
-// All skills sourced from career_training.csv (195 unique skills)
+// All skills sourced from career_training.csv (195 unique skills the model knows)
 const POPULAR_SKILLS = [
   'A/B Testing', 'AWS', 'Accounting', 'Adobe Creative Suite', 'Adobe Illustrator',
   'Adobe Photoshop', 'Adobe XD', 'Agile', 'Airflow', 'Algorithms', 'Android',

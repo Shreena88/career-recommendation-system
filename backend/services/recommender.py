@@ -193,8 +193,16 @@ class RecommenderService:
                 "matching_skills": gap.matching_skills,
             })
 
-        # Filter out careers with final_score below 5% confidence threshold
-        candidates = [c for c in candidates if c["final_score"] >= 0.05]
+        # Filter rules:
+        # 1. Always remove careers below 5% confidence
+        # 2. If user provided skills → remove careers with 0 matching skills
+        # 3. If user provided no skills → keep all (filter only by score)
+        user_provided_skills = len(skills) > 0
+        candidates = [
+            c for c in candidates
+            if c["final_score"] >= 0.05
+            and (not user_provided_skills or len(c["matching_skills"]) > 0)
+        ]
 
         # Step 3: Sort by matching skill count (highest first), then
         # final_score (highest first) as tiebreaker

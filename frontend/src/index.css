@@ -135,3 +135,13 @@ h1, h2, h3, h4, h5 { line-height: 1.25; color: var(--text); }
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
 }
+
+/* Hide browser autofill / password manager injection icons */
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-contacts-auto-fill-button,
+input::-ms-reveal,
+input::-ms-clear {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

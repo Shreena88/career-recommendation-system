@@ -10,14 +10,8 @@ class RecommendationRequest(BaseModel):
     education: str
     course: str
     specialization: str
-    skills: list[str]
-    interests: list[str]
-
-    @validator("skills")
-    def skills_not_empty(cls, v):
-        if not v:
-            raise ValueError("skills must not be empty")
-        return v
+    skills: list[str] = []
+    interests: list[str] = []
 
     @validator("education")
     def education_valid(cls, v):
